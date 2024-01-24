@@ -1,0 +1,20 @@
+Kubernetes documentation - https://kubernetes.io/docs/concepts/
+Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services, that facilitates both declarative configuration and automation.
+
+Kubernetes Components -
+ 1. When you deploy Kubernetes, you get a <u>cluster</u>.
+ 2. A Kubernetes cluster consists of a set of worker machines, called [nodes](https://kubernetes.io/docs/concepts/architecture/nodes/), that run <u>containerized applications</u>.
+ 3. The worker node(s) host the [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) that are the components of the application workload
+ 4. The [control plane](https://kubernetes.io/docs/reference/glossary/?all=true#term-control-plane) manages the worker nodes and the Pods in the cluster.
+![image](https://github.com/vidhita/kubernetes/assets/11271089/44fbc01c-b392-41a2-9a25-8126db761cbf)
+
+> 4.1 The core of Kubernetes' [control plane](https://kubernetes.io/docs/reference/glossary/?all=true#term-control-plane) is the [API server](https://kubernetes.io/docs/concepts/overview/components/#kube-apiserver).
+> The Kubernetes API lets you query and manipulate the state of API objects in Kubernetes (for example: Pods, Namespaces, ConfigMaps, and Events).
+
+<b>Why Kubernetes?</b> - Containers are a good way to bundle and run your applications.  In a production environment, you need to manage the containers that run the applications and ensure that there is no downtime. For example, if a container goes down, another container needs to start. Wouldn't it be easier if this behavior was handled by a system?
+
+That's how Kubernetes comes to the rescue! Kubernetes provides you with a framework to run distributed systems resiliently. It takes care of scaling and failover for your application, provides deployment patterns, and more. 
+
+Create Objects in Kubernetes -
+
+

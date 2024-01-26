@@ -17,4 +17,22 @@ That's how Kubernetes comes to the rescue! Kubernetes provides you with a framew
 
 Create Objects in Kubernetes -
 
+Deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: myapp
+   labels:
+     type: dev
+spec:
+   replicas: 3
+   selectors:
+     matchLabels:
+         type: dev
+   template:
+     metadata:
+         containers:
+             - name: myapp-pod
+               image: nginx
+      
 

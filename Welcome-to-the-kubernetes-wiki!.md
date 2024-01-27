@@ -35,4 +35,23 @@ spec:
              - name: myapp-pod
                image: nginx
       
+Create Service -
+1. NodePort - to connect to Pod from external machine.
+Template to create NodePort (Port is linked to pod via selector
 
+Client ->nodeport (in the range of 30000 to 32767) -> Service Port -> Pod TargetPort
+Selector section is taken from Pod to which this service connects to.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  type: NodePort
+  Ports:
+  - nodePort: 30009
+    port: 80
+    targetPort: 80
+  Selector: 
+    app: myapp-pod
+    type: front-end

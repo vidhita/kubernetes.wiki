@@ -71,3 +71,21 @@ spec:
        port: 80
    selector:
        type: back-end
+
+3. LoadBalancer - This service is used to connect to pods in different clusters from client machine
+As NodPort will expose the IP but to manage multiple pods on multiple clusters, native Loadbalancer can be used as a service instead of NodePort
+All cloud platforms such as GCP, Azure, Amazon supports local LoadBalancer. But if this service is defined for local VM, it will behave like NodePort
+
+Client Machine -> url -> Native Load Balance -> Pod on cluster
+
+apiVersion: v1
+kind: Service
+metadata:
+   name: myapp-service
+spec:
+   type: LoadBalancer
+   ports:
+     - port: 80
+       targetPort: 80
+       nodePort: 30004
+   

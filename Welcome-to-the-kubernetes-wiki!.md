@@ -55,3 +55,19 @@ spec:
   Selector: 
     app: myapp-pod
     type: front-end
+
+2.ClusterIP - This service is used by pods to connect with each other
+front-end Pod -> ClusterIP Service (Port) -> back-end Pod (TargetPort)
+Selector section is taken from the TargetPort Pod to which front-end pod connects to.
+
+apiVersion: v1
+kind: Service
+metadata:
+   name: front-end
+spec:
+   type: ClusterIP
+   ports:
+     - targetPort:80
+       port: 80
+   selector:
+       type: back-end
